@@ -58,7 +58,7 @@ struct metricS {
 
 static struct metricS metricD;
 static volatile sig_atomic_t fe_stopD;
-static uint8_t fe_parentD[NODE_MAX];
+static uint16_t fe_parentD[NODE_MAX];
 static uint32_t fe_hashD;
 static int fe_portD;
 
@@ -293,7 +293,7 @@ fe_request(int c)
     body = outStrD;
     size = outStrN;
   }
-  if (!strcmp(p + 1, FE_PARENT_PATH)) body = fe_parentD, size = nodeN;
+  if (!strcmp(p + 1, FE_PARENT_PATH)) body = fe_parentD, size = nodeN * sizeof fe_parentD[0];
   cl->body = body;
   if (!body) {
     fd = fe_lookup(p + 1) ? -1 : open(p + 1, O_RDONLY);

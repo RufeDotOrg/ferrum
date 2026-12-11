@@ -5,7 +5,7 @@
 #include <string.h>
 
 #define STR_MAX (512 * 1024)
-#define VIDGRAPH_NONE 255
+#define VIDGRAPH_NONE 65535
 #define LINE_MAX 2048
 #define NODE_MAX 4096
 
@@ -211,7 +211,7 @@ emit_c(FILE *f)
   fprintf(f, "#define VIDGRAPH_ROOT_MAX 127\n\n");
   fprintf(f, "static const char vidgraph_str[VIDGRAPH_STR_N] =\n");
   emit_bytes(f, outStrD, outStrN);
-  fprintf(f, ";\n\nstatic const uint8_t vidgraph_parent[VIDGRAPH_N] = {");
+  fprintf(f, ";\n\nstatic const uint16_t vidgraph_parent[VIDGRAPH_N] = {");
   for (i = 0; i < nodeN; i++) {
     if (i % 16 == 0) fprintf(f, "\n ");
     fprintf(f, " %d,", outParentD[i] < 0 ? none : outParentD[i]);
@@ -236,11 +236,11 @@ emit_file(char *dir, char *name, void *data, int n)
 static int
 emit_bin(char *dir)
 {
-  static uint8_t parent[NODE_MAX];
+  static uint16_t parent[NODE_MAX];
   int i;
   for (i = 0; i < nodeN; i++) parent[i] = outParentD[i] < 0 ? VIDGRAPH_NONE : outParentD[i];
   emit_file(dir, "vidgraph_str.bin", outStrD, outStrN);
-  emit_file(dir, "vidgraph_parent.bin", parent, nodeN);
+  emit_file(dir, "vidgraph_parent.bin", parent, nodeN * sizeof parent[0]);
   return 0;
 }
 

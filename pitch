@@ -1,0 +1,22 @@
+`fe.exe` (pronounced ferrum) is an open source family scale Network File Server, a precondition to SuperNova - Family Media Player.
+
+- runs on MacOS, Linux, FreeBSD, and Windows (via Cosmopolitan)
+- serves all files contained in subdirectories
+- read only, never modifies or deletes files
+- keeps SuperNova libraries in sync
+- automatic discovery, for one tap SuperNova configuration
+- uses zero CPU when idle
+- compatible with tailscale for encrypted access, low latency unencrypted local network transport
+
+https://github.com/RufeDotOrg/ferrum/releases/latest/download/fe.exe
+
+`SuperNova` provides
+- you curate the library: kids see only the videos you put in the folder, with no ads, no recommendations, no algorithm
+- simple enough for a two-year-old to pick and play a show alone
+- remembers where each show left off, and resumes at the same episode and spot
+- streams instantly, with no downloading or copying files to devices
+- one tap configuration per install, it finds your video server on the home network by itself
+- library updates are your choice: keep the library steady, or let new videos show up
+- works with touch, TV remotes and gamepads, on tablets, phones and Fire TV
+- hardware video decoding for smooth playback and long battery life
+- no account, no cloud, no internet required
