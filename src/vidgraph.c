@@ -7,7 +7,8 @@
 #define STR_MAX (512 * 1024)
 #define VIDGRAPH_NONE 65535
 #define LINE_MAX 2048
-#define NODE_MAX 4096
+#define NODE_MAX 65535
+#define ROOT_MAX 127
 
 static char strD[STR_MAX];
 static int strN;
@@ -208,7 +209,7 @@ emit_c(FILE *f)
   fprintf(f, "#define VIDGRAPH_STR_N %d\n", outStrN);
   fprintf(f, "#define VIDGRAPH_NONE %d\n", none);
   fprintf(f, "#define VIDGRAPH_MAX %d\n", NODE_MAX);
-  fprintf(f, "#define VIDGRAPH_ROOT_MAX 127\n\n");
+  fprintf(f, "#define VIDGRAPH_ROOT_MAX %d\n\n", ROOT_MAX);
   fprintf(f, "static const char vidgraph_str[VIDGRAPH_STR_N] =\n");
   emit_bytes(f, outStrD, outStrN);
   fprintf(f, ";\n\nstatic const uint16_t vidgraph_parent[VIDGRAPH_N] = {");
