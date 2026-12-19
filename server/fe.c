@@ -96,7 +96,6 @@ static void
 server_init(void)
 {
   char path[LINE_MAX];
-  uint64_t root_hash[ROOT_MAX];
   char msg[64];
   int i;
   fe_walk(path, 0);
@@ -107,7 +106,7 @@ server_init(void)
     die("too many shows", msg);
   }
   for (i = 0; i < nodeN; i++) fe_parentD[i] = outParentD[i] < 0 ? VIDGRAPH_NONE : outParentD[i];
-  fe_hashD = vidgraph_library_hash(outStrD, outStrN, rootN, root_hash);
+  fe_hashD = vidgraph_library_hash(outStrD, outStrN, rootN);
   fprintf(stderr, "fe: %d nodes, %d roots, %d string bytes, library hash %u\n", nodeN, rootN, outStrN, fe_hashD);
 }
 
